@@ -13,7 +13,8 @@
         <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
             <div class="d-flex gap-2 align-items-center">
                 <img src="{{ $article->user && $article->user->avatar_path ? asset('storage/' . $article->user->avatar_path) : asset('assets/images/default_avatar.jpg') }}"
-                    alt="" width="400" height="400" class="border rounded-circle avatar">
+                    alt="{{ trim($article->user?->first_name . ' ' . $article->user?->last_name) }}" width="400"
+                    height="400" class="border rounded-circle avatar">
                 <span
                     class="fw-medium">{{ trim($article->user?->first_name . ' ' . $article->user?->last_name) }}</span>
             </div>

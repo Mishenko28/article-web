@@ -3,7 +3,7 @@
 @section('page-content')
     @php
         $defaults = [
-            'title' => 'The Blogs.ph Journal',
+            'title' => 'The BLOGS.PH Journal',
             'subtitle' => 'Stories about the cities we live in, the things we make, and the ideas that move us.',
             'description' =>
                 'An independent magazine covering culture, design, food, architecture, and the quiet corners of everyday life. New stories every week, written by people who care about the details.',
@@ -33,7 +33,7 @@
         </p>
         <a class="btn btn-lg btn-outline-primary rounded-0" href="{{ route('web.articles') }}">{{ $cms['button_text'] }}</a>
         <div class="pt-5">
-            <img src="{{ asset('storage/' . $cms['hero_image']) }}" alt="" width="1600" height="900"
+            <img src="{{ asset('storage/' . $cms['hero_image']) }}" alt="{{ $cms['title'] }}" width="1600" height="900"
                 class="rounded-2 w-100 img-fluid">
         </div>
     </section>
@@ -61,7 +61,8 @@
                         <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
                             <div class="d-flex gap-2 align-items-center">
                                 <img src="{{ $featured->user?->avatar_path ? asset('storage/' . $featured->user?->avatar_path) : asset('assets/images/default_avatar.jpg') }}"
-                                    alt="" width="400" height="400" class="border rounded-circle avatar">
+                                    alt="{{ trim($featured->user?->first_name . ' ' . $featured->user?->last_name) }}"
+                                    width="400" height="400" class="border rounded-circle avatar">
                                 <span
                                     class="fw-medium">{{ trim($featured->user?->first_name . ' ' . $featured->user?->last_name) }}</span>
                             </div>

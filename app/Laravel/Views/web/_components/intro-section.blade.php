@@ -10,7 +10,8 @@
     <a class="btn btn-lg btn-outline-primary rounded-0" href="{{ route('web.articles') }}">{{ $button_text }}</a>
     @if (isset($image_src))
         <div class="pt-5">
-            <img src="{{ $image_src }}" alt="" width="1600" height="900" class="rounded-2 w-100 img-fluid">
+            <img src="{{ $image_src }}" alt="{{ $title }}" width="1600" height="900"
+                class="rounded-2 w-100 img-fluid">
         </div>
     @endif
 </section>

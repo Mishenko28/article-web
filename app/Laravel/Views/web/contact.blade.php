@@ -3,7 +3,7 @@
 @section('page-content')
     @php
         $defaults = [
-            'title' => 'Contact Blogs.ph',
+            'title' => 'Contact BLOGS.PH',
             'subtitle' => 'Questions, pitches, or just a hello we read everything.',
             'description' =>
                 'Whether you have a story idea, a correction, or a question about advertising, the fastest way to reach us is the form below. A real person will get back to you, usually within two business days.',
@@ -75,7 +75,7 @@
         </p>
         <a class="btn btn-lg btn-outline-primary rounded-0" href="{{ route('web.articles') }}">{{ $cms['button_text'] }}</a>
         <div class="pt-5">
-            <img src="{{ asset('storage/' . $cms['hero_image']) }}" alt="" width="1600" height="900"
+            <img src="{{ asset('storage/' . $cms['hero_image']) }}" alt="{{ $cms['title'] }}" width="1600" height="900"
                 class="rounded-2 w-100 img-fluid">
         </div>
     </section>

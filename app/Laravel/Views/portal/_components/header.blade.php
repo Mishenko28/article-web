@@ -19,7 +19,8 @@
                 <small class="text-muted">{{ $authUser->email }}</small>
             </div>
             <img src="{{ $authUser->avatar_path ? asset('storage/' . $authUser->avatar_path) : asset('assets/images/default_avatar.jpg') }}"
-                alt="" class="border rounded-circle border-dark-subtle object-fit-cover img-fluid avatar">
+                alt="{{ $authUser->first_name }} {{ $authUser->last_name }}"
+                class="border rounded-circle border-dark-subtle object-fit-cover img-fluid avatar">
         </div>
 
         <div class="dropdown">
