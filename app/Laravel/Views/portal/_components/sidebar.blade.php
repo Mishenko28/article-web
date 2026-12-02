@@ -12,40 +12,28 @@
 
     <hr>
 
-    <small class="ps-3 mb-1 fw-medium text-primary" title="These pages appear on your public website">
-        CMS
-    </small>
+    <small class="ps-3 mb-1 fw-medium text-primary" title="An overview of the User Portal">OVERVIEW</small>
     <ul class="flex-column nav">
         <li class="nav-item">
-            <a href="{{ route('portal.home.index') }}" title="Edit the Home page of your public website"
-                class="nav-link text-dark rounded {{ $title_page === 'Home' ? 'active' : '' }}"
-                {{ $title_page === 'Home' ? "aria-current='page'" : '' }}>
+            <a href="{{ route('portal.dashboard.index') }}" title="See your account overview and shortcuts"
+                class="nav-link text-dark rounded {{ $title_page === 'Dashboard' ? 'active' : '' }}"
+                aria-current="{{ $title_page === 'Dashboard' ? 'page' : 'false' }}">
                 <i class="bi bi-house"></i>
-                Home
+                Dashboard
             </a>
         </li>
-        <li>
-            <a href="{{ route('portal.about.index') }}" title="Edit the About page of your public website"
-                class="nav-link text-dark rounded {{ $title_page === 'About' ? 'active' : '' }}"
-                {{ $title_page === 'About' ? "aria-current='page'" : '' }}>
-                <i class="bi bi-file-earmark-person"></i>
-                About
-            </a>
-        </li>
-        <li>
-            <a href="{{ route('portal.contact.index') }}" title="Edit the Contact page of your public website"
-                class="nav-link text-dark rounded {{ $title_page === 'Contact' ? 'active' : '' }}"
-                {{ $title_page === 'Contact' ? "aria-current='page'" : '' }}>
-                <i class="bi bi-telephone"></i>
-                Contact
-            </a>
-        </li>
-        <li>
-            <a href="{{ route('portal.articles.index') }}" title="Articles are coming soon"
-                class="nav-link text-dark rounded {{ $title_page === 'Articles' ? 'active' : '' }}"
-                {{ $title_page === 'Articles' ? "aria-current='page'" : '' }}>
-                <i class="bi bi-card-text"></i>
-                Articles
+    </ul>
+
+    <hr>
+
+    <small class="ps-3 mb-1 fw-medium text-primary" title="Stories you write for the public website">CONTENT</small>
+    <ul class="flex-column nav">
+        <li class="nav-item">
+            <a href="{{ route('portal.articles.index') }}" title="Write and manage your articles"
+                class="nav-link text-dark rounded {{ $title_page === 'My Articles' ? 'active' : '' }}"
+                aria-current="{{ $title_page === 'My Articles' ? 'page' : 'false' }}">
+                <i class="bi bi-journal-text"></i>
+                My Articles
             </a>
         </li>
     </ul>
@@ -57,7 +45,7 @@
         <li class="nav-item">
             <a href="{{ route('portal.profile.index') }}" title="Manage your name, photo, email, and password"
                 class="nav-link text-dark rounded {{ $title_page === 'Profile' ? 'active' : '' }}"
-                {{ $title_page === 'Profile' ? "aria-current='page'" : '' }}>
+                aria-current="{{ $title_page === 'Profile' ? 'page' : 'false' }}">
                 <i class="bi bi-person-square"></i>
                 Profile
             </a>

@@ -1,22 +1,67 @@
 @extends('web._layouts.main')
 
 @section('page-content')
-    {{-- featured section --}}
-    <section class="container py-5">
-        <div class="mb-2">
-            <p class="text-primary fw-medium">FEATURED</p>
-        </div>
+    @php
+        $defaults = [
+            'newsletter_title' => 'The weekly letter',
+            'newsletter_heading' => 'Never miss a good story.',
+            'newsletter_description' =>
+                'Join thousands of readers who get our best articles, a short editor note, and one recommended read every Friday.',
+        ];
+        $cms = cms_merge($defaults, $variables);
+    @endphp
 
-        @include('web._components.featured-article', [
-            'category' => 'CITIES',
-            'title' => 'A city built for walking, one street at a time',
-            'excerpt' =>
-                'The best way to understand a place is still on foot. We spent a month crossing the city without a car and came back with a different map of it entirely.',
-            'author' => 'Lia Mendoza',
-            'date' => 'March 13, 2025',
-            'read_time' => '10 min read',
-        ])
+    {{-- page title --}}
+    <section class="container py-5 text-center intro-section">
+        <p class="mt-5 text-primary fw-medium text-uppercase intro-title h6">The journal</p>
+        <h1 class="m-auto lh-1 text-center fw-bold font-title subtitle display-3">{{ $title_page }}</h1>
+        <p class="py-3 m-auto text-muted subtitle-2">
+            Every story we have published, from the latest features to the archive.
+        </p>
     </section>
+
+    {{-- featured section --}}
+    @if ($featured)
+        <section class="container py-5">
+            <div class="mb-2">
+                <p class="text-primary fw-medium">FEATURED</p>
+            </div>
+            <div class="px-3 card border-0 featured-article">
+                <div class="row gap-0">
+                    <div class="col-md-7 p-0 overflow-hidden shadow">
+                        <img src="{{ $featured->cover_image ? asset('storage/' . $featured->cover_image) : asset('assets/images/article_placeholder.png') }}"
+                            alt="{{ $featured->name }}" class="rounded-2 w-100 img-fluid hover-zoom">
+                    </div>
+                    <div class="col-md-5 ps-md-5 px-0 card-body">
+                        <p class="mb-2 text-primary category-label small">
+                            {{ strtoupper($featured->category) }}</p>
+                        <h2 class="card-title fs-1 fw-bold lh-1 font-title">{{ $featured->name }}</h2>
+                        <p class="card-text text-muted">
+                            {{ $featured->description }}
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
+                            <div class="d-flex gap-2 align-items-center">
+                                <img src="{{ $featured->user?->avatar_path ? asset('storage/' . $featured->user?->avatar_path) : asset('assets/images/default_avatar.jpg') }}"
+                                    alt="" width="400" height="400" class="border rounded-circle avatar">
+                                <span
+                                    class="fw-medium">{{ trim($featured->user?->first_name . ' ' . $featured->user?->last_name) }}</span>
+                            </div>
+                            <div>
+                                <span class="text-muted small">{{ $featured->created_at->format('F j, Y') }}</span>
+                                @if ($featured->read_time)
+                                    <span>-</span>
+                                    <span class="text-muted small"><i class="bi bi-clock"></i>
+                                        {{ $featured->read_time . ' min read' }}</span>
+                                @endif
+                            </div>
+                        </div>
+                        <a href="{{ route('web.article', $featured) }}" class="card-link">Read the full story</a>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+    @endif
 
     {{-- articles section --}}
     <section class="container py-5">
@@ -25,140 +70,50 @@
             <div class="col-lg-8">
                 <p class="text-primary fw-medium">CATEGORIES</p>
                 <div class="d-flex flex-wrap gap-2" aria-label="Filter articles by category">
-                    <a class="py-2 px-3 fw-bold text-uppercase text-muted border rounded-pill text-decoration-none small active-categoty"
-                        aria-current="true" href="#">All</a>
-                    <a class="py-2 px-3 fw-bold text-uppercase text-muted border rounded-pill text-decoration-none small"
-                        href="#">Culture</a>
-                    <a class="py-2 px-3 fw-bold text-uppercase text-muted border rounded-pill text-decoration-none small"
-                        href="#">Design</a>
-                    <a class="py-2 px-3 fw-bold text-uppercase text-muted border rounded-pill text-decoration-none small"
-                        href="#">Cities</a>
-                    <a class="py-2 px-3 fw-bold text-uppercase text-muted border rounded-pill text-decoration-none small"
-                        href="#">Food</a>
-                    <a class="py-2 px-3 fw-bold text-uppercase text-muted border rounded-pill text-decoration-none small"
-                        href="#">Essays</a>
-                    <a class="py-2 px-3 fw-bold text-uppercase text-muted border rounded-pill text-decoration-none small"
-                        href="#">Books</a>
-                    <a class="py-2 px-3 fw-bold text-uppercase text-muted border rounded-pill text-decoration-none small"
-                        href="#">Architecture</a>
-                    <a class="py-2 px-3 fw-bold text-uppercase text-muted border rounded-pill text-decoration-none small"
-                        href="#">History</a>
+                    <a class="py-2 px-3 fw-bold text-uppercase text-muted border rounded-pill text-decoration-none small {{ !$current_category ? 'active-category' : '' }}"
+                        href="{{ route('web.articles') }}">All</a>
+                    @foreach ($categories as $category)
+                        <a class="py-2 px-3 fw-bold text-uppercase text-muted border rounded-pill text-decoration-none small {{ $current_category === $category->value ? 'active-category' : '' }}"
+                            href="{{ route('web.articles', ['category' => $category->value]) }}">{{ $category->value }}</a>
+                    @endforeach
                 </div>
             </div>
 
             {{-- search --}}
             <div class="col-lg-4">
-                <div class="input-group">
-                    <span class="py-2 input-group-text" aria-hidden="true"><i class="bi bi-search"></i></span>
-                    <input type="search" class="form-control border-start-0" id="articleSearch" name="q"
-                        placeholder="Search stories, authors, topics…" aria-label="Search articles">
-                </div>
+                <form method="GET">
+                    <div class="input-group">
+                        @if ($current_category)
+                            <input type="hidden" name="category" value="{{ $current_category }}">
+                        @endif
+                        <span class="py-2 input-group-text" aria-hidden="true"><i class="bi bi-search"></i></span>
+                        <input type="search" class="form-control border-start-0" id="articleSearch" name="search"
+                            placeholder="Search stories, authors, topics…" aria-label="Search articles"
+                            value="{{ $current_search }}">
+                    </div>
+                </form>
             </div>
         </div>
 
         <hr class="mb-4">
 
-        @php
-            $articles = [
-                [
-                    'category' => 'CULTURE',
-                    'title' => 'The last video store in the city is not giving up yet',
-                    'excerpt' =>
-                        'Streaming was supposed to end it. Instead, a small room full of DVDs has become a meeting place for people who still like to browse.',
-                    'author' => 'Ana Reyes',
-                    'date' => 'March 11, 2025',
-                    'read_time' => '6 min read',
-                ],
-                [
-                    'category' => 'DESIGN',
-                    'title' => 'A love letter to the humble sari-sari store sign',
-                    'excerpt' =>
-                        'Hand-painted, slightly crooked, and impossible to ignore. The neighborhood storefront is a masterclass in visual identity.',
-                    'author' => 'Maria Santos',
-                    'date' => 'March 9, 2025',
-                    'read_time' => '5 min read',
-                ],
-                [
-                    'category' => 'CITIES',
-                    'title' => 'How a covered court became the town square',
-                    'excerpt' =>
-                        'On weekday mornings it hosts badminton. By evening it belongs to birthdays, rallies, and the occasional wedding reception.',
-                    'author' => 'Lia Mendoza',
-                    'date' => 'March 7, 2025',
-                    'read_time' => '8 min read',
-                ],
-                [
-                    'category' => 'FOOD',
-                    'title' => 'The adobo recipe that survived three generations',
-                    'excerpt' =>
-                        'Every family insists theirs is the right one. We visited a kitchen where the argument has been going on since 1962.',
-                    'author' => 'Paolo Cruz',
-                    'date' => 'March 5, 2025',
-                    'read_time' => '9 min read',
-                ],
-                [
-                    'category' => 'ESSAYS',
-                    'title' => 'On staying, when everyone else seems to leave',
-                    'excerpt' =>
-                        'A meditation on the friends who moved abroad, the ones who came back, and the quiet courage of making a life in place.',
-                    'author' => 'Maria Santos',
-                    'date' => 'March 3, 2025',
-                    'read_time' => '12 min read',
-                ],
-                [
-                    'category' => 'BOOKS',
-                    'title' => 'Five small-press books worth clearing your weekend for',
-                    'excerpt' =>
-                        'Independent publishers are having a moment. These five titles deserve a spot on your bedside table, not just your wish list.',
-                    'author' => 'Ana Reyes',
-                    'date' => 'March 1, 2025',
-                    'read_time' => '7 min read',
-                ],
-                [
-                    'category' => 'ARCHITECTURE',
-                    'title' => 'The case for buildings that know when to be quiet',
-                    'excerpt' =>
-                        'Not every structure needs to announce itself. Some of the best architecture in the city is the kind you walk past without noticing.',
-                    'author' => 'Lia Mendoza',
-                    'date' => 'February 27, 2025',
-                    'read_time' => '8 min read',
-                ],
-                [
-                    'category' => 'HISTORY',
-                    'title' => 'The forgotten railway that once connected the coast',
-                    'excerpt' =>
-                        'A few concrete sleepers and a rusted sign are all that remain of a line that carried people, produce, and gossip for sixty years.',
-                    'author' => 'Paolo Cruz',
-                    'date' => 'February 25, 2025',
-                    'read_time' => '11 min read',
-                ],
-                [
-                    'category' => 'CULTURE',
-                    'title' => 'What karaoke teaches us about community',
-                    'excerpt' =>
-                        'A rented microphone, a slightly out-of-tune speaker, and a room full of people willing to be a little ridiculous together.',
-                    'author' => 'Ana Reyes',
-                    'date' => 'February 23, 2025',
-                    'read_time' => '6 min read',
-                ],
-            ];
-        @endphp
-
         <div class="row gy-5 g-md-3 mb-5">
-            @foreach ($articles as $article)
-                @include('web._components.article-card', $article)
-            @endforeach
+            @forelse ($articles as $article)
+                @include('web._components.article-card', ['article' => $article])
+            @empty
+                <div class="col-12">
+                    <div class="py-5 text-center">
+                        <i class="d-block mb-2 fs-1 text-muted bi bi-journal-text" aria-hidden="true"></i>
+                        <p class="fw-medium">No articles found.</p>
+                        <small class="text-muted">Try a different search or category.</small>
+                    </div>
+                </div>
+            @endforelse
         </div>
 
-        <nav class="d-flex justify-content-center">
-            <ul class="pagination">
-                <li class="page-item"><a class="page-link" href="#"><i class="bi bi-arrow-left"></i></a></li>
-                <li class="page-item"><a class="page-link" href="#">1</a></li>
-                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                <li class="page-item"><a class="page-link" href="#">3</a></li>
-                <li class="page-item"><a class="page-link" href="#"><i class="bi bi-arrow-right"></i></a></li>
-            </ul>
-        </nav>
+        @if ($articles->hasPages())
+            {{ $articles->links() }}
+        @endif
     </section>
 
     {{-- most read section --}}
@@ -175,47 +130,22 @@
             </div>
 
             <div class="col-lg-8">
-                @php
-                    $mostRead = [
-                        [
-                            'category' => 'CITIES',
-                            'title' => 'The jeepney route that became a moving classroom',
-                            'meta' => '12 min read',
-                        ],
-                        [
-                            'category' => 'FOOD',
-                            'title' => 'Why every family has a different adobo',
-                            'meta' => '9 min read',
-                        ],
-                        [
-                            'category' => 'DESIGN',
-                            'title' => 'The quiet politics of a well-designed bench',
-                            'meta' => '7 min read',
-                        ],
-                        [
-                            'category' => 'CULTURE',
-                            'title' => 'Inside the karaoke bar that never closes',
-                            'meta' => '10 min read',
-                        ],
-                        [
-                            'category' => 'ESSAYS',
-                            'title' => 'The things we keep in our childhood homes',
-                            'meta' => '14 min read',
-                        ],
-                    ];
-                @endphp
-
                 <ol class="mb-0 list-unstyled">
-                    @foreach ($mostRead as $item)
+                    @foreach ($most_read as $item)
                         <li class="d-flex py-3 gap-3 gap-md-4 border-bottom">
-                            <span class="font-title fw-bold text-primary fs-3 most-read-rank">0{{ $loop->iteration }}</span>
+                            <span
+                                class="font-title fw-bold text-primary fs-3 most-read-rank">0{{ $loop->iteration }}</span>
                             <div>
-                                <p class="mb-1 text-primary fw-medium small">{{ $item['category'] }}</p>
+                                <p class="mb-1 text-primary fw-medium small">
+                                    {{ strtoupper($item->category) }}</p>
                                 <h3 class="mb-1 fw-bold font-title h5">
                                     <a class="text-dark text-decoration-none most-read-link"
-                                        href="{{ route('web.article') }}">{{ $item['title'] }}</a>
+                                        href="{{ route('web.article', $item) }}">{{ $item->name }}</a>
                                 </h3>
-                                <p class="mb-0 text-muted small"><i class="bi bi-clock"></i> {{ $item['meta'] }}</p>
+                                @if ($item->read_time)
+                                    <p class="mb-0 text-muted small"><i class="bi bi-clock"></i>
+                                        {{ $item->read_time . ' min read' }}</p>
+                                @endif
                             </div>
                         </li>
                     @endforeach
@@ -226,16 +156,15 @@
 
     {{-- newsletter section --}}
     @include('web._components.newsletter', [
-        'eyebrow' => 'The weekly letter',
-        'heading' => 'Never miss a good story.',
-        'copy' =>
-            'Join thousands of readers who get our best articles, a short editor note, and one recommended read every Friday.',
+        'eyebrow' => $cms['newsletter_title'],
+        'heading' => $cms['newsletter_heading'],
+        'copy' => $cms['newsletter_description'],
     ])
 @endsection
 
 @section('page-styles')
     <style>
-        .active-categoty {
+        .active-category {
             background: var(--bs-primary);
             color: var(--bs-light) !important;
             border: none;

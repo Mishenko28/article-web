@@ -7,8 +7,7 @@ if (!function_exists('ceiling')) {
     }
 }
 
-if( !function_exists('nice_number') )
-{
+if (!function_exists('nice_number')) {
     function nice_number($amount)
     {
         $amount = str_replace(",", "", $amount);
@@ -16,8 +15,7 @@ if( !function_exists('nice_number') )
     }
 }
 
-if( !function_exists('money_db') )
-{
+if (!function_exists('money_db')) {
     function money_db($amount)
     {
         $amount = str_replace(",", "", $amount);
@@ -25,8 +23,7 @@ if( !function_exists('money_db') )
     }
 }
 
-if( !function_exists('money_format') )
-{
+if (!function_exists('money_format')) {
     function money_format($amount)
     {
         $amount = str_replace(",", "", $amount);
@@ -52,11 +49,11 @@ if (!function_exists('create_filename')) {
     {
         return strtolower(hash('sha256', Str::random(10)) . "." . $extension);
     }
-
 }
 
 if (!function_exists('card_issuer')) {
-    function card_issuer($cardNumber) {
+    function card_issuer($cardNumber)
+    {
         $cardNumber = preg_replace('/\D/', '', $cardNumber); // Remove non-digit characters
 
         if (preg_match('/^4\d{12}(\d{3})?$/', $cardNumber)) {
@@ -77,14 +74,33 @@ if (!function_exists('card_issuer')) {
     }
 }
 
+if (!function_exists('cms_merge')) {
+    function cms_merge(array $defaults, $rows): array
+    {
+        $rows = is_array($rows) ? $rows : $rows->pluck('content', 'section')->all();
+
+        $merged = [];
+
+        foreach ($defaults as $key => $default) {
+            $value = $rows[$key] ?? null;
+
+            $merged[$key] = filled($value) ? $value : $default;
+        }
+
+        return $merged;
+    }
+}
+
 if (!function_exists('is_uuid')) {
-    function is_uuid($value) {
-        return preg_match('/^[0-9a-f\-]{36}$/i', $value)?:false;
+    function is_uuid($value)
+    {
+        return preg_match('/^[0-9a-f\-]{36}$/i', $value) ?: false;
     }
 }
 
 if (!function_exists('reformat_card_number')) {
-    function reformat_card_number($card_number,$card_format='0000 0000 0000 0000') {
+    function reformat_card_number($card_number, $card_format = '0000 0000 0000 0000')
+    {
         // Remove spaces from card_format to get the expected length
         $plain_format = str_replace(' ', '', $card_format);
 
@@ -98,7 +114,5 @@ if (!function_exists('reformat_card_number')) {
         $formatted_card_number = vsprintf($format_mask, $chars);
 
         return $formatted_card_number;
-
     }
 }
-

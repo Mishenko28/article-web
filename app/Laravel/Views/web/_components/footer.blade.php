@@ -62,7 +62,7 @@
         <hr>
 
         <div class="d-flex flex-column flex-md-row gap-2 justify-content-between">
-            <p class="mb-0">© 2026 BLOGS.PH. All rights reserved.</p>
+            <p class="mb-0">© {{ date('Y') }} BLOGS.PH. All rights reserved.</p>
             <div class="d-flex gap-4 mb-0">
                 <a class="text-light" href="{{ route('web.about') }}">
                     <i class="bi bi-shield"></i>

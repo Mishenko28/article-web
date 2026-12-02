@@ -19,7 +19,7 @@ class RegisterRequest extends ApiRequestManager
             'middle_name' => 'nullable|string|max:255',
             'last_name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8',
+            'password' => 'required|string|max:255|min:8',
         ];
 
         return $rules;
@@ -45,6 +45,7 @@ class RegisterRequest extends ApiRequestManager
 
             'password.required' => 'The password is required.',
             'password.string' => 'The password must be a valid string.',
+            'password.max' => 'The password cannot be greater than 255 characters.',
             'password.min' => 'The password must be at least 8 characters.',
         ];
     }

@@ -2,10 +2,7 @@
 
 namespace App\Laravel\Controllers\Portal;
 
-use App\Laravel\Models\User;
 use App\Laravel\Requests\Portal\LoginRequest;
-use App\Laravel\Requests\Portal\RegisterRequest;
-use Illuminate\Support\Facades\DB;
 
 class AuthenticationController extends Controller
 {
@@ -37,40 +34,7 @@ class AuthenticationController extends Controller
         } else {
             session()->flash('notification-status', "success");
             session()->flash('notification-msg', "Successfully logged in. Welcome back!");
-            return redirect()->route('portal.home.index');
-        }
-    }
-
-    public function register()
-    {
-        $this->data['title_page'] = 'Register';
-
-        return view('portal.auth.register', $this->data);
-    }
-
-    public function store(RegisterRequest $request)
-    {
-        DB::beginTransaction();
-
-        try {
-            $user = new User();
-            $user->first_name = strtoupper($request->input('first_name'));
-            $user->middle_name = strtoupper($request->input('middle_name'));
-            $user->last_name = strtoupper($request->input('last_name'));
-            $user->email = strtolower($request->input('email'));
-            $user->password = bcrypt($request->input('password'));
-            $user->save();
-
-            DB::commit();
-
-            session()->flash('notification-status', "success");
-            session()->flash('notification-msg', "Successfully registered. Please login to continue.");
-            return redirect()->route('portal.auth.login');
-        } catch (\Exception $e) {
-            DB::rollback();
-            session()->flash('notification-status', "failed");
-            session()->flash('notification-msg', "Server error. Please try again later.");
-            return redirect()->back();
+            return redirect()->route('portal.dashboard.index');
         }
     }
 }

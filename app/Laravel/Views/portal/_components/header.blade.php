@@ -6,7 +6,7 @@
             class="d-flex text-muted border-0 rounded justify-content-center align-items-center bg-dark-subtle sidebar-toggle">
             <i class="bi bi-arrow-bar-left"></i>
         </button>
-        <h6 class="m-0 text-uppercase">{{ $title_page }}</h6>
+        <h1 class="m-0 text-uppercase h6">{{ $title_page }}</h1>
     </div>
 
     <div class="d-flex gap-2 align-items-center align-self-end align-self-sm-center">

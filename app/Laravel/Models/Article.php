@@ -2,18 +2,13 @@
 
 namespace App\Laravel\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-
 
 class Article extends Model
 {
     use SoftDeletes;
-    /**
-     * Enable soft delete in table
-     * @var boolean
-     */
-    protected $softDelete = true;
 
     /**
      * The database table used by the model.
@@ -27,7 +22,22 @@ class Article extends Model
      *
      * @var array
      */
-    protected $fillable = [];
+    protected $fillable = [
+        'user_id',
+        'name',
+        'description',
+        'content',
+        'category',
+        'cover_image',
+        'read_time',
+        'is_active',
+        'is_featured',
+        'views',
+        'directory',
+        'path',
+        'filename',
+        'source',
+    ];
 
     /**
      * The attributes excluded from the model's JSON form.
@@ -43,9 +53,14 @@ class Article extends Model
      */
     protected $appends = [];
 
-    public function getDirectoryAttribute($value)
+    protected function casts(): array
     {
-        return str_replace(env("AWS_S3_URL"), env("AWS_S3_CDN"), $value);
+        return [
+            'is_active' => 'boolean',
+            'is_featured' => 'boolean',
+            'views' => 'integer',
+            'read_time' => 'integer',
+        ];
     }
 
     public function user()

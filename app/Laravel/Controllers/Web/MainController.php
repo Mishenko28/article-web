@@ -2,95 +2,159 @@
 
 namespace App\Laravel\Controllers\Web;
 
+use App\Laravel\Models\Article;
 use App\Laravel\Models\CMS;
+use App\Laravel\Enums\Category;
 use App\Laravel\Requests\PageRequest;
+use Illuminate\Support\Facades\DB;
 
 class MainController extends Controller
 {
     public function __construct() {}
 
-    public function index(PageRequest $request)
+    public function index()
     {
-        $auth = $request->user('web');
-
         $this->data['title_page'] = 'Home';
 
-        if (!$auth) {
-            return view('web.default-pages.home', $this->data);
-        }
+        $this->data['variables'] = CMS::where('page', 'home')->get();
 
-        $this->data['variables'] = CMS::where('user_id', $auth->id)
-            ->where('page', 'home')
+        $this->data['featured'] = Article::where('is_active', true)->where('is_featured', true)->latest('created_at')->first();
+
+        $this->data['latest'] = Article::where('is_active', true)
+            ->latest('created_at')
+            ->take(3)
             ->get();
+
+        $this->data['trending'] = Article::where('is_active', true)
+            ->orderBy('views', 'desc')
+            ->take(5)
+            ->get();
+
+        $topic_counts = Article::where('is_active', true)
+            ->selectRaw('category, count(*) as count')
+            ->groupBy('category')
+            ->orderByDesc('count')
+            ->limit(8)
+            ->pluck('count', 'category')
+            ->toArray();
+        $this->data['topic_counts'] = $topic_counts;
+
+        $this->data['topics'] = array_map(
+            fn($count, $category) => [
+                'name' => $category,
+                'icon' => Category::tryFrom($category)->icon(),
+                'count' => $count . ' stories',
+            ],
+            array_values($topic_counts),
+            array_keys($topic_counts)
+        );
 
         return view('web.home', $this->data);
     }
 
-    public function about(PageRequest $request)
+    public function about()
     {
-        $auth = $request->user('web');
-
         $this->data['title_page'] = 'About';
 
-        if (!$auth) {
-            return view('web.default-pages.about', $this->data);
-        }
-
-        $this->data['variables'] = CMS::where('user_id', $auth->id)
-            ->where('page', 'about')
-            ->get();
+        $this->data['variables'] = CMS::where('page', 'about')->get();
 
         return view('web.about', $this->data);
     }
 
-    public function contact(PageRequest $request)
+    public function contact()
     {
-        $auth = $request->user('web');
-
         $this->data['title_page'] = 'Contact';
 
-        if (!$auth) {
-            return view('web.default-pages.contact', $this->data);
-        }
-
-        $this->data['variables'] = CMS::where('user_id', $auth->id)
-            ->where('page', 'contact')
-            ->get();
+        $this->data['variables'] = CMS::where('page', 'contact')->get();
 
         return view('web.contact', $this->data);
     }
 
-    public function articles(PageRequest $request)
+    public function articles()
     {
-        $auth = $request->user('web');
-
         $this->data['title_page'] = 'Articles';
 
-        if (!$auth) {
-            return view('web.default-pages.articles', $this->data);
+        $this->data['variables'] = CMS::where('page', 'articles')->get();
+
+        $search = request()->query('search');
+        $category = request()->query('category');
+
+        $query = Article::where('is_active', true);
+
+        if (filled($category)) {
+            $query->where('category', $category);
         }
 
-        $this->data['variables'] = CMS::where('user_id', $auth->id)
-            ->where('page', 'articles')
+        if (filled($search)) {
+            $term = trim((string) $search);
+            $like = '%' . $term . '%';
+
+            $query->where(function ($query) use ($like) {
+                $query->where('name', 'like', $like)
+                    ->orWhere('description', 'like', $like)
+                    ->orWhere('content', 'like', $like);
+            });
+        }
+
+        $this->data['articles'] = $query->paginate(9)->withQueryString();
+        $this->data['categories'] = Category::cases();
+
+        $this->data['current_category'] = $category;
+        $this->data['current_search'] = $search;
+
+
+        $this->data['featured'] = Article::where('is_active', true)->where('is_featured', true)->latest('created_at')->first();
+
+        $this->data['most_read'] = Article::where('is_active', true)
+            ->orderBy('views', 'desc')
+            ->take(5)
             ->get();
 
         return view('web.articles', $this->data);
     }
 
-    public function article(PageRequest $request)
+    public function article(PageRequest $request, $id = null)
     {
-        $auth = $request->user('web');
+        DB::beginTransaction();
 
-        $this->data['title_page'] = 'Article';
+        try {
+            $article = Article::where('is_active', true)
+                ->where('id', $id)
+                ->first();
 
-        if (!$auth) {
-            return view('web.default-pages.article', $this->data);
+            $article->increment('views');
+
+            $this->data['title_page'] = $article->name;
+
+            $this->data['variables'] = CMS::where('page', 'article')->get();
+
+            $this->data['article'] = $article;
+
+            $this->data['prev'] = Article::where('is_active', true)
+                ->where('created_at', '<', $article->created_at)
+                ->latest('created_at')
+                ->first();
+
+            $this->data['next'] = Article::where('is_active', true)
+                ->where('created_at', '>', $article->created_at)
+                ->oldest('created_at')
+                ->first();
+
+            $this->data['related'] = Article::where('is_active', true)
+                ->where('category', $article->category)
+                ->where('id', '!=', $article->id)
+                ->latest('created_at')
+                ->take(3)
+                ->get();
+
+            DB::commit();
+
+            return view('web.article', $this->data);
+        } catch (\Throwable $th) {
+            DB::rollback();
+            session()->flash('notification-status', "failed");
+            session()->flash('notification-msg', "Server error. Please try again later.");
+            return redirect()->back();
         }
-
-        $this->data['variables'] = CMS::where('user_id', $auth->id)
-            ->where('page', 'articles')
-            ->get();
-
-        return view('web.article', $this->data);
     }
 }

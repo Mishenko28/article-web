@@ -36,7 +36,7 @@ class RedirectIfAuthenticated
     public function handle($request, Closure $next)
     {
         if (auth('web')->check()) {
-            return new RedirectResponse(route('portal.home.index'));
+            return new RedirectResponse(route('portal.dashboard.index'));
         }
 
         return $next($request);

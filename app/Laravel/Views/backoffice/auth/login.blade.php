@@ -34,9 +34,7 @@
                 </label>
                 <input required type="email" class="form-control @error('email') is-invalid @enderror" name="email"
                     id="admin-login-email" placeholder="juandelacruz@email.com" />
-                @error('email')
-                    <small class="text-danger">{{ $message }}</small>
-                @enderror
+                @include('backoffice._components.field-error', ['field' => 'email'])
             </div>
 
             <div class="mb-3">
@@ -46,15 +44,10 @@
                 </label>
                 <input required type="password" class="form-control @error('password') is-invalid @enderror"
                     name="password" id="admin-login-password" />
-                @error('password')
-                    <small class="text-danger">{{ $message }}</small>
-                @enderror
+                @include('backoffice._components.field-error', ['field' => 'password'])
             </div>
 
             <button type="submit" class="mb-3 btn btn-primary">Login</button>
-
-            <p class="text-muted">Dont have an account? Click here to <a
-                    href="{{ route('backoffice.auth.register') }}">create an account.</a></p>
         </form>
     </main>
 

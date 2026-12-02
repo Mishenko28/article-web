@@ -22,6 +22,9 @@ class CMSRequest extends ApiRequestManager
     {
         return [
             'required'    => "Field is required.",
+            'section.required' => "The section is required.",
+            'content.required' => "The content is required.",
+            'page.required' => "The page is required.",
         ];
     }
 }

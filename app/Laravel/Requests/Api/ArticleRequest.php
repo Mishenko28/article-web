@@ -25,8 +25,11 @@ class ArticleRequest extends ApiRequestManager
     {
         return [
             'required'    => "Field is required.",
+            'name.required' => "The article title is required.",
             'name.regex' => "Invalid article title.",
             'name.between' => "Article title should be between 2 to 30 characters only.",
+            'description.required' => "The description is required.",
+            'description.min' => "The description must be at least 2 characters.",
             // 'image.mimes' => "Invalid image format.",
             // 'max' => "Maximum file size is 5MB.",
         ];

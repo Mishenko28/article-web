@@ -12,35 +12,35 @@
                 <ul class="gap-lg-2 navbar-nav mx-auto align-items-lg-center">
                     <li class="nav-item">
                         <a class="nav-link fw-medium {{ $title_page === 'Articles' ? 'active' : '' }}"
-                            {{ $title_page === 'Articles' ? "aria-current='page'" : '' }}
+                            aria-current="{{ $title_page === 'Articles' ? 'page' : 'false' }}"
                             href="{{ route('web.articles') }}">ARTICLES</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link fw-medium {{ $title_page === 'About' ? 'active' : '' }}"
-                            {{ $title_page === 'About' ? "aria-current='page'" : '' }}
+                            aria-current="{{ $title_page === 'About' ? 'page' : 'false' }}"
                             href="{{ route('web.about') }}">ABOUT</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link fw-medium {{ $title_page === 'Contact' ? 'active' : '' }}"
-                            {{ $title_page === 'Contact' ? "aria-current='page'" : '' }}
+                            aria-current="{{ $title_page === 'Contact' ? 'page' : 'false' }}"
                             href="{{ route('web.contact') }}">CONTACT</a>
                     </li>
 
                     @auth('web')
-                        <li class="d-lg-none d-flex gap-2 mb-2 nav-item">
-                            <a class="btn btn-primary" href="{{ route('portal.home.index') }}">Portal</a>
+                        <li class="d-lg-none nav-item">
+                            <a class="d-block btn btn-primary" href="{{ route('portal.dashboard.index') }}">Portal</a>
                         </li>
                     @endauth
                     @auth('admin')
-                        <li class="d-lg-none d-flex gap-2 mb-2 nav-item">
-                            <a class="btn btn-dark" href="{{ route('backoffice.dashboard.index') }}">Backoffice</a>
+                        <li class="d-lg-none nav-item">
+                            <a class="d-block btn btn-dark" href="{{ route('backoffice.dashboard.index') }}">Backoffice</a>
                         </li>
                     @endauth
                     @guest('admin')
                         @guest('web')
-                            <li class="d-lg-none d-flex gap-2 nav-item">
-                                <a class="btn btn-outline-primary fw-medium" href="{{ route('portal.auth.login') }}">Login</a>
-                                <a class="btn btn-primary fw-medium" href="{{ route('portal.auth.register') }}">Register</a>
+                            <li class="d-lg-none nav-item">
+                                <a class="d-block btn btn-outline-primary fw-medium"
+                                    href="{{ route('portal.auth.login') }}">Login</a>
                             </li>
                         @endguest
                     @endguest
@@ -57,7 +57,7 @@
                             </small>
                             <small class="text-muted">{{ auth('web')->user()->email }}</small>
                         </div>
-                        <a class="nav-item btn btn-primary" href="{{ route('portal.home.index') }}">Portal</a>
+                        <a class="nav-item btn btn-primary" href="{{ route('portal.dashboard.index') }}">Portal</a>
                     </div>
                 @endauth
                 @auth('admin')
@@ -74,10 +74,8 @@
             </div>
             @guest('admin')
                 @guest('web')
-                    <div class="d-none d-lg-flex gap-2 gap-2 navbar-nav">
-                        <a class="nav-item btn btn-outline-primary" href="{{ route('portal.auth.login') }}">Login</a>
-                        <a class="nav-item btn btn-primary" href="{{ route('portal.auth.register') }}">Register</a>
-                    </div>
+                    <a class="d-none d-lg-block nav-item btn btn-outline-primary"
+                        href="{{ route('portal.auth.login') }}">Login</a>
                 @endguest
             @endguest
         </div>

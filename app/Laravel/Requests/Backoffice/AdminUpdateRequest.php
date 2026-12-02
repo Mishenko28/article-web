@@ -20,9 +20,9 @@ class AdminUpdateRequest extends RequestManager
     public function messages()
     {
         return [
-            'full_name.required' => 'The first name is required.',
-            'full_name.string' => 'The first name must be a valid string.',
-            'full_name.max' => 'The first name cannot be greater than 255 characters.',
+            'full_name.required' => 'The full name is required.',
+            'full_name.string' => 'The full name must be a valid string.',
+            'full_name.max' => 'The full name cannot be greater than 255 characters.',
 
             'email.required' => 'The email address is required.',
             'email.email' => 'Please enter a valid email address.',

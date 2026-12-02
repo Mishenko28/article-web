@@ -35,9 +35,7 @@
                                         Remove
                                     </button>
                                 </div>
-                                @error('avatar')
-                                    <small class="text-danger">{{ $message }}</small>
-                                @enderror
+                                @include('backoffice._components.field-error', ['field' => 'avatar'])
                             </div>
                         </div>
 
@@ -51,9 +49,7 @@
                                     class="form-control text-uppercase @error('full_name') is-invalid @enderror"
                                     name="full_name" id="edit-fullname" placeholder="Juan"
                                     value="{{ old('full_name', $user->full_name) }}" />
-                                @error('full_name')
-                                    <small class="text-danger">{{ $message }}</small>
-                                @enderror
+                                @include('backoffice._components.field-error', ['field' => 'full_name'])
                             </div>
 
                             <div class="mb-3">
@@ -64,9 +60,7 @@
                                 <input required type="email" class="form-control @error('email') is-invalid @enderror"
                                     name="email" id="edit-email" placeholder="juandelacruz@email.com"
                                     aria-describedby="help-admin-profile-email" value="{{ old('email', $user->email) }}" />
-                                @error('email')
-                                    <small class="text-danger">{{ $message }}</small>
-                                @enderror
+                                @include('backoffice._components.field-error', ['field' => 'email'])
                                 <div id="help-admin-profile-email" class="form-text">Used to sign in to the Admin Portal.
                                 </div>
                             </div>
@@ -75,9 +69,7 @@
                                 <label for="edit-password" class="form-label">Password</label>
                                 <input type="password" class="form-control @error('password') is-invalid @enderror"
                                     name="password" id="edit-password" aria-describedby="help-admin-profile-password" />
-                                @error('password')
-                                    <small class="text-danger">{{ $message }}</small>
-                                @enderror
+                                @include('backoffice._components.field-error', ['field' => 'password'])
                                 <div id="help-admin-profile-password" class="form-text">Leave blank to keep your current
                                     password.</div>
                             </div>

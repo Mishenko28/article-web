@@ -27,7 +27,7 @@
             <div class="d-none col-md-6 col-lg-8 d-md-flex justify-content-center">
                 <img src="{{ asset('assets/images/login.png') }}" alt="login image" class="rounded img-fluid">
             </div>
-            <form method="POST" action="" class="col-md-6 col-lg-4 p-3 form border rounded shadow">
+            <form method="POST" class="col-md-6 col-lg-4 p-3 form border rounded shadow">
                 @csrf
 
                 <h1 class="h3">User Portal Login</h1>
@@ -40,9 +40,7 @@
                     </label>
                     <input required type="email" class="form-control @error('email') is-invalid @enderror"
                         name="email" id="login-email" placeholder="juandelacruz@email.com" />
-                    @error('email')
-                        <small class="text-danger">{{ $message }}</small>
-                    @enderror
+                    @include('portal._components.field-error', ['field' => 'email'])
                 </div>
 
                 <div class="mb-3">
@@ -52,15 +50,10 @@
                     </label>
                     <input required type="password" class="form-control @error('password') is-invalid @enderror"
                         name="password" id="login-password" />
-                    @error('password')
-                        <small class="text-danger">{{ $message }}</small>
-                    @enderror
+                    @include('portal._components.field-error', ['field' => 'password'])
                 </div>
 
                 <button type="submit" class="mb-3 btn btn-primary">Login</button>
-
-                <p class="text-muted">Dont have an account? Click here to <a
-                        href="{{ route('portal.auth.register') }}">create an account.</a></p>
             </form>
         </div>
     </main>

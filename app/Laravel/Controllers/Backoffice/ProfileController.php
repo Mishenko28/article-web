@@ -43,7 +43,7 @@ class ProfileController extends Controller
                     Storage::disk('public')->delete($user->avatar_path);
                 }
 
-                $user->avatar_path = $request->file('avatar')->store('avatar/admin', 'public');;
+                $user->avatar_path = $request->file('avatar')->store('avatar/admin', 'public');
             }
 
             if ($request->filled('password')) {

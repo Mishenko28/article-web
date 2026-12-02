@@ -39,9 +39,7 @@
                                         Remove
                                     </button>
                                 </div>
-                                @error('avatar')
-                                    <small class="text-danger">{{ $message }}</small>
-                                @enderror
+                                @include('backoffice._components.field-error', ['field' => 'avatar'])
                             </div>
                         </div>
 
@@ -56,9 +54,9 @@
                                         class="form-control text-uppercase @error('first_name') is-invalid @enderror"
                                         name="first_name" id="edit-firstname" placeholder="Juan"
                                         value="{{ old('first_name', $record->first_name) }}" />
-                                    @error('first_name')
-                                        <small class="text-danger">{{ $message }}</small>
-                                    @enderror
+                                    @include('backoffice._components.field-error', [
+                                        'field' => 'first_name',
+                                    ])
                                 </div>
 
                                 <div class="col-sm-4 mb-3">
@@ -67,9 +65,9 @@
                                         class="form-control text-uppercase @error('middle_name') is-invalid @enderror"
                                         name="middle_name" id="edit-middlename" placeholder="Tolentino"
                                         value="{{ old('middle_name', $record->middle_name) }}" />
-                                    @error('middle_name')
-                                        <small class="text-danger">{{ $message }}</small>
-                                    @enderror
+                                    @include('backoffice._components.field-error', [
+                                        'field' => 'middle_name',
+                                    ])
                                 </div>
 
                                 <div class="col-sm-4 mb-3">
@@ -81,9 +79,9 @@
                                         class="form-control text-uppercase @error('last_name') is-invalid @enderror"
                                         name="last_name" id="edit-lastname" placeholder="Dela Cruz"
                                         value="{{ old('last_name', $record->last_name) }}" />
-                                    @error('last_name')
-                                        <small class="text-danger">{{ $message }}</small>
-                                    @enderror
+                                    @include('backoffice._components.field-error', [
+                                        'field' => 'last_name',
+                                    ])
                                 </div>
                             </div>
 
@@ -95,9 +93,7 @@
                                 <input required type="email" class="form-control @error('email') is-invalid @enderror"
                                     name="email" id="edit-email" placeholder="juandelacruz@email.com"
                                     aria-describedby="help-user-email" value="{{ old('email', $record->email) }}" />
-                                @error('email')
-                                    <small class="text-danger">{{ $message }}</small>
-                                @enderror
+                                @include('backoffice._components.field-error', ['field' => 'email'])
                                 <div id="help-user-email" class="form-text">Used to sign in to the User Portal.</div>
                             </div>
                         </div>

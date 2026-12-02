@@ -28,22 +28,24 @@
         transition: transform 0.2s ease;
     }
 
-    .article-card .category-label,
-    .featured-article .category-label {
+    .category-label {
         letter-spacing: 0.16em;
     }
 
-    .article-card .avatar,
-    .featured-article .avatar {
+    .avatar {
         width: 35px;
         height: 35px;
         flex-shrink: 0;
     }
 
-    .article-card .article-excerpt {
+    .article-excerpt {
         display: -webkit-box;
         -webkit-line-clamp: 3;
         -webkit-box-orient: vertical;
+    }
+
+    .image-container {
+        aspect-ratio: 16/9;
     }
 
     .intro-section .intro-title {

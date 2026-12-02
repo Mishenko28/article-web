@@ -5,7 +5,7 @@
                 <p class="mb-2 text-primary fw-medium text-uppercase newsletter-eyebrow">{{ $eyebrow }}</p>
                 <h2 class="mb-3 font-title fw-bold lh-1 display-6">{{ $heading }}</h2>
                 <p class="mb-4 mx-auto text-body-secondary newsletter-copy">{{ $copy }}</p>
-                <form class="row g-2 justify-content-center" action="#" method="get">
+                <form class="row g-2 justify-content-center" method="get">
                     <div class="col-sm-7 col-md-6">
                         <label class="visually-hidden" for="newsletterEmail">Email address</label>
                         <input class="py-2 form-control" id="newsletterEmail" name="email" type="email"

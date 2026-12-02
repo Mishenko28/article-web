@@ -74,6 +74,7 @@ class AdminManagementController extends Controller
 
     public function destroy(PageRequest $request, $id = null)
     {
+        $id =  $id ?? $request->input('id');
         $record = Admin::find($id);
 
         Admin::destroy($id);
