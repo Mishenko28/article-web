@@ -23,6 +23,7 @@ Route::group([
             include_once app_path('Laravel/Routes/Backoffice/CMS/Articles.php');
         });
 
+        include_once app_path('Laravel/Routes/Backoffice/Contact.php');
         include_once app_path('Laravel/Routes/Backoffice/Articles.php');
         include_once app_path('Laravel/Routes/Backoffice/Profile.php');
         include_once app_path('Laravel/Routes/Backoffice/UserManagement.php');

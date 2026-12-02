@@ -15,10 +15,10 @@ return new class extends Migration
         Schema::create('articles', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->string('name')->nullable();
-            $table->string('category')->nullable()->index();
+            $table->string('name');
+            $table->string('category')->index();
             $table->text('description')->nullable();
-            $table->longText('content')->nullable();
+            $table->longText('content');
             $table->string('cover_image')->nullable();
 
             $table->text('directory')->nullable();

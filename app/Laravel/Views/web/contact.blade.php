@@ -55,6 +55,14 @@
         $cms = cms_merge($defaults, $variables);
     @endphp
 
+    @if (session()->has('notification-status'))
+        <div class="container mt-3 alert alert-{{ in_array(session()->get('notification-status'), ['failed', 'error', 'danger']) ? 'danger' : session()->get('notification-status') }}"
+            role="alert">
+            {{ session()->get('notification-msg') }}
+        </div>
+    @endif
+
+
     <section class="container py-5 text-center intro-section">
         <p class="mt-5 text-primary fw-medium text-uppercase intro-title h6">
             {!! $cms['title'] !!}
@@ -77,40 +85,72 @@
         <div class="row gy-5">
             <div class="col-lg-7">
                 <h2 class="mb-4 font-title h4">{{ $cms['form_heading'] }}</h2>
-                <form id="contactForm" method="get">
+                <form method="POST" class="confirm-form">
+                    @csrf
+
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label fw-medium small" for="contactName">YOUR NAME</label>
-                            <input type="text" class="py-2 form-control" id="contactName" name="name"
-                                placeholder="Juan Dela Cruz" required>
+                            <label class="form-label fw-medium small" for="contactName">
+                                YOUR NAME
+                                <span>*</span>
+                            </label>
+                            <input type="text" class="py-2 form-control @error('name') is-invalid @enderror"
+                                id="contactName" name="name" placeholder="Juan Dela Cruz" required
+                                value="{{ old('name') }}">
+                            @error('name')
+                                <small class="d-block text-danger">{{ $message }}</small>
+                            @enderror
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-medium small" for="contactEmail">EMAIL ADDRESS</label>
-                            <input type="email" class="py-2 form-control" id="contactEmail" name="email"
-                                placeholder="juandelacruz@example.com" required>
+                            <label class="form-label fw-medium small" for="contactEmail">
+                                EMAIL ADDRESS
+                                <span>*</span>
+                            </label>
+                            <input type="email" class="py-2 form-control @error('email') is-invalid @enderror"
+                                id="contactEmail" name="email" placeholder="juandelacruz@example.com" required
+                                value="{{ old('email') }}">
+                            @error('email')
+                                <small class="d-block text-danger">{{ $message }}</small>
+                            @enderror
                         </div>
 
                         <div class="col-12">
-                            <label class="form-label fw-medium small" for="contactSubject">SUBJECT</label>
-                            <select class="py-2 form-select" id="contactSubject" name="subject" required>
-                                <option value="" selected>Choose a subject…</option>
-                                <option>Story pitch</option>
-                                <option>Question</option>
-                                <option>Advertise with us</option>
-                                <option>Report a correction</option>
-                                <option>Something else</option>
+                            <label class="form-label fw-medium small" for="contactSubject">
+                                SUBJECT
+                                <span>*</span>
+                            </label>
+                            <select class="py-2 form-select @error('subject') is-invalid @enderror" id="contactSubject"
+                                name="subject" required>
+                                <option value="" @selected(old('subject') == '')>Choose a subject…</option>
+                                <option @selected(old('subject') == 'Story pitch')>Story pitch</option>
+                                <option @selected(old('subject') == 'Question')>Question</option>
+                                <option @selected(old('subject') == 'Advertise with us')>Advertise with us
+                                </option>
+                                <option @selected(old('subject') == 'Report a correction')>Report a correction
+                                </option>
+                                <option @selected(old('subject') == 'Something else')>Something else</option>
                             </select>
+                            @error('subject')
+                                <small class="d-block text-danger">{{ $message }}</small>
+                            @enderror
                         </div>
 
                         <div class="col-12">
-                            <label class="form-label fw-medium small" for="contactMessage">MESSAGE</label>
-                            <textarea class="py-2 form-control" id="contactMessage" name="message" rows="6"
-                                placeholder="Tell us a little about what you have in mind. Links and drafts are welcome." required></textarea>
+                            <label class="form-label fw-medium small" for="contactMessage">
+                                MESSAGE
+                                <span>*</span>
+                            </label>
+                            <textarea class="py-2 form-control @error('message') is-invalid @enderror" id="contactMessage" name="message"
+                                rows="6" placeholder="Tell us a little about what you have in mind. Links and drafts are welcome." required>{{ old('message') }}</textarea>
+                            @error('message')
+                                <small class="d-block text-danger">{{ $message }}</small>
+                            @enderror
                         </div>
 
                         <div class="col-12">
-                            <button type="submit" class="px-4 py-2 btn btn-primary">{{ $cms['form_submit_text'] }}</button>
+                            <button type="submit"
+                                class="px-4 py-2 btn btn-primary">{{ $cms['form_submit_text'] }}</button>
                             <p class="mt-2 mb-0 text-body-secondary small">
                                 {!! $cms['form_note'] !!}
                             </p>
@@ -225,4 +265,29 @@
             margin-bottom: 0;
         }
     </style>
+@endsection
+
+@section('page-scripts')
+    <script>
+        document.querySelectorAll('.confirm-form').forEach(function(form) {
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                Swal.fire({
+                    title: form.dataset.confirmTitle ||
+                        'Are you sure you want to submit this form?',
+                    text: form.dataset.confirmText || '',
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Yes, continue'
+                }).then(function(result) {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+    </script>
 @endsection

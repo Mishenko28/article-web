@@ -5,7 +5,9 @@ namespace App\Laravel\Controllers\Web;
 use App\Laravel\Models\Article;
 use App\Laravel\Models\CMS;
 use App\Laravel\Enums\Category;
+use App\Laravel\Models\Contact;
 use App\Laravel\Requests\PageRequest;
+use App\Laravel\Requests\Web\ContactRequest;
 use Illuminate\Support\Facades\DB;
 
 class MainController extends Controller
@@ -68,6 +70,31 @@ class MainController extends Controller
         $this->data['variables'] = CMS::where('page', 'contact')->get();
 
         return view('web.contact', $this->data);
+    }
+
+    public function contact_form(ContactRequest $request)
+    {
+        DB::beginTransaction();
+
+        try {
+            $contact = new Contact;
+            $contact->name = strtoupper($request->input('name'));
+            $contact->email = strtolower($request->input('email'));
+            $contact->subject = trim($request->input('subject'));
+            $contact->message = trim($request->input('message'));
+            $contact->save();
+
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollback();
+            session()->flash('notification-status', "failed");
+            session()->flash('notification-msg', "Server error. Please try again later.");
+        }
+
+        session()->flash('notification-status', "success");
+        session()->flash('notification-msg', "Form successfully submitted.");
+
+        return redirect()->back();
     }
 
     public function articles()

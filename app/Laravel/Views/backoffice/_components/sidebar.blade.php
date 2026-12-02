@@ -1,4 +1,4 @@
-<div class="d-flex flex-column flex-shrink-0 p-3 w-100 shadow h-100 text-nowrap text-bg-dark sidebar">
+<div class="d-flex flex-column flex-shrink-0 p-3 w-100 shadow h-100 text-nowrap text-bg-dark overflow-y-auto sidebar">
     <div class="d-flex gap-2 align-items-center">
         <span class="flex-grow-1 fs-5 text-decoration-none">
             <a class="text-decoration-none text-light" href="{{ route('web.home') }}">BLOGS.PH</a>
@@ -78,6 +78,16 @@
                 aria-current="{{ $title_page === 'Article List' ? 'page' : 'false' }}">
                 <i class="bi bi-collection"></i>
                 Article List
+            </a>
+        </li>
+    </ul>
+    <ul class="flex-column nav">
+        <li class="nav-item">
+            <a href="{{ route('backoffice.contacts.index') }}" title="Review messages"
+                class="nav-link text-light rounded {{ $title_page === 'Contact Messages' ? 'active' : '' }}"
+                aria-current="{{ $title_page === 'Contact Messages' ? 'page' : 'false' }}">
+                <i class="bi bi-collection"></i>
+                Contact Messages
             </a>
         </li>
     </ul>
