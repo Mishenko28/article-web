@@ -1,18 +1,16 @@
 <?php
 
-namespace App\Laravel\Controllers\Api;
+namespace App\Laravel\Controllers\Api\User;
 
 /*
  * Request Validator
  */
 
-use App\Laravel\Models\User;
-use App\Laravel\Requests\Api\RegisterRequest;
+use App\Laravel\Controllers\Api\Controller;
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Traits\ResponseGenerator;
 
 use App\Laravel\Transformers\{UserTransformer, TransformerManager};
-use Illuminate\Support\Facades\DB;
 
 /* App Classes
  */
@@ -34,37 +32,6 @@ class AuthenticationController extends Controller
             'status_code' => "BAD_REQUEST"
         );
         $this->response_code = 400;
-    }
-
-    public function register(RegisterRequest $request)
-    {
-        DB::beginTransaction();
-
-        try {
-            $user = new User();
-            $user->first_name = strtoupper($request->input('first_name'));
-            $user->middle_name = strtoupper($request->input('middle_name'));
-            $user->last_name = strtoupper($request->input('last_name'));
-            $user->email = strtolower($request->input('email'));
-            $user->password = bcrypt($request->input('password'));
-            $user->save();
-
-            DB::commit();
-
-            $this->response['status'] = TRUE;
-            $this->response['status_code'] = "REGISTERED";
-            $this->response['msg'] = "Successfully registered.";
-            $this->response_code = 201;
-        } catch (\Exception $e) {
-            DB::rollback();
-            $this->response['status'] = FALSE;
-            $this->response['status_code'] = "SERVER_ERROR";
-            $this->response['msg'] = "Server Error: Code #{$e->getMessage()}";
-            $this->response_code = 500;
-        }
-
-        callback:
-        return response()->json($this->api_response($this->response), $this->response_code);
     }
 
     public function login(PageRequest $request)
@@ -90,6 +57,29 @@ class AuthenticationController extends Controller
         $this->response['data'] = $this->transformer->transform($user, new UserTransformer, 'item');
 
         $this->response_code = 200;
+
+        callback:
+        return response()->json($this->api_response($this->response), $this->response_code);
+    }
+
+    public function logout()
+    {
+        $user = auth($this->guard)->user();
+        if ($user) {
+            auth($this->guard)->logout();
+
+            $this->response['status'] = TRUE;
+            $this->response['status_code'] = "LOGOUT_SUCCESS";
+            $this->response['msg'] = "Session closed.";
+            $this->response_code = 200;
+            goto callback;
+        }
+
+        $this->response['status_code'] = "UNAUTHORIZED";
+        $this->response['msg'] = "No session found.";
+
+        $this->response_code = 401;
+
 
         callback:
         return response()->json($this->api_response($this->response), $this->response_code);
@@ -122,7 +112,6 @@ class AuthenticationController extends Controller
         /** 
          * @var \PHPOpenSourceSaver\JWTAuth\JWTGuard $guard
          **/
-
         $guard = auth($this->guard);
         $new_token = $guard->refresh();
 
@@ -133,29 +122,6 @@ class AuthenticationController extends Controller
         $this->response['token_type'] = "Bearer";
 
         $this->response_code = 200;
-
-        callback:
-        return response()->json($this->api_response($this->response), $this->response_code);
-    }
-
-    public function logout()
-    {
-        $user = auth($this->guard)->user();
-        if ($user) {
-            auth($this->guard)->logout();
-
-            $this->response['status'] = TRUE;
-            $this->response['status_code'] = "LOGOUT_SUCCESS";
-            $this->response['msg'] = "Session closed.";
-            $this->response_code = 200;
-            goto callback;
-        }
-
-        $this->response['status_code'] = "UNAUTHORIZED";
-        $this->response['msg'] = "No session found.";
-
-        $this->response_code = 401;
-
 
         callback:
         return response()->json($this->api_response($this->response), $this->response_code);

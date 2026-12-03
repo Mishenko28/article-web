@@ -26,7 +26,7 @@ class AdminSeeder extends Seeder
         }
 
         $admin = new Admin();
-        $admin->full_name = 'Administrator';
+        $admin->full_name = 'ADMINISTRATOR';
         $admin->email = 'admin@blogs.ph';
         $admin->password = 'password';
         $admin->save();

@@ -18,6 +18,7 @@ class MiddlewareServiceProvider extends ServiceProvider
     {
         $router = $this->app['router'];
         $router->aliasMiddleware('api.auth', \App\Laravel\Middlewares\Api\Authenticate::class);
+        $router->aliasMiddleware('api.auth-admin', \App\Laravel\Middlewares\Api\AuthenticateAdmin::class);
         $router->aliasMiddleware('api.exist', \App\Laravel\Middlewares\Api\ExistRecord::class);
 
         $router->aliasMiddleware('portal.auth', \App\Laravel\Middlewares\Portal\Authenticate::class);

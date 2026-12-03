@@ -4,14 +4,8 @@ namespace App\Laravel\Requests\Api;
 
 use App\Laravel\Requests\ApiRequestManager;
 
-class RegisterRequest extends ApiRequestManager
+class UserCreateRequest extends ApiRequestManager
 {
-
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array
-     */
     public function rules()
     {
         $rules = [

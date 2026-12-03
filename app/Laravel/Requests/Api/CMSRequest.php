@@ -9,9 +9,9 @@ class CMSRequest extends ApiRequestManager
     public function rules()
     {
         $rules = [
-            'section' => "required",
-            'content' => "required",
-            'page' => "required",
+            'section' => "required|string|max:255",
+            'content' => "required|string|max:20000",
+            'page' => "required|string|max:255",
         ];
 
 
@@ -21,10 +21,17 @@ class CMSRequest extends ApiRequestManager
     public function messages()
     {
         return [
-            'required'    => "Field is required.",
-            'section.required' => "The section is required.",
-            'content.required' => "The content is required.",
-            'page.required' => "The page is required.",
+            'section.required' => 'Section is required.',
+            'section.string'   => 'Section must be a valid text.',
+            'section.max'      => 'Section may not be greater than 255 characters.',
+
+            'content.required' => 'Content is required.',
+            'content.string'   => 'Content must be a valid text.',
+            'content.max'      => 'Content may not be greater than 20,000 characters.',
+
+            'page.required' => 'Page is required.',
+            'page.string'   => 'Page must be a valid text.',
+            'page.max'      => 'Page may not be greater than 255 characters.',
         ];
     }
 }

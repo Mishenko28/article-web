@@ -9,16 +9,25 @@ Route::group([
     'namespace' => $namespace,
     'middleware' => ["api"]
 ], function () {
-    Route::get('/health', ['uses' => 'SettingController@health']);
+    Route::get('health', ['uses' => 'SettingController@health']);
+    Route::get('cms', ['uses' => 'CMSController@index']);
+    Route::get('articles', ['uses' => 'ArticleController@index']);
 
-    include_once app_path('Laravel/Routes/API/Auth.php');
+    Route::group(['as' => 'admin.', 'prefix' => "admin"], function () {
+        include_once app_path('Laravel/Routes/Api/Admin/Auth.php');
 
-    Route::group(['middleware' => "api.auth"], function () {
-        Route::group(['prefix' => "profile", 'as' => 'profile.'], function () {
-            Route::post('info', ['uses' => 'ProfileController@show']);
+        Route::group(['middleware' => ["api.auth-admin"]], function () {
+            include_once app_path('Laravel/Routes/Api/Admin/AdminManagement.php');
+            include_once app_path('Laravel/Routes/Api/Admin/UserManagement.php');
+            include_once app_path('Laravel/Routes/Api/Admin/CMS.php');
         });
+    });
 
-        include_once app_path('Laravel/Routes/API/Articles.php');
-        include_once app_path('Laravel/Routes/API/CMS.php');
+    Route::group(['as' => 'user.', 'prefix' => "user"], function () {
+        include_once app_path('Laravel/Routes/Api/user/Auth.php');
+
+        Route::group(['middleware' => ["api.auth"]], function () {
+            include_once app_path('Laravel/Routes/Api/User/Article.php');
+        });
     });
 });

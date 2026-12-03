@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('section')->nullable();
             $table->longText('content')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
