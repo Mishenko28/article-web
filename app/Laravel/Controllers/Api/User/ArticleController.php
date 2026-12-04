@@ -79,7 +79,7 @@ class ArticleController extends Controller
         return response()->json($this->api_response($this->response), $this->response_code);
     }
 
-    public function show($id = null)
+    public function show(PageRequest $request, $id = null)
     {
         $user = auth($this->guard)->user();
         $article = Article::where('user_id', $user->id)->find($id);
@@ -210,7 +210,7 @@ class ArticleController extends Controller
         return response()->json($this->api_response($this->response), $this->response_code);
     }
 
-    public function destroy($id = null)
+    public function destroy(PageRequest $request, $id = null)
     {
         $user = auth($this->guard)->user();
         $article = Article::where('user_id', $user->id)->find($id);
@@ -250,10 +250,10 @@ class ArticleController extends Controller
         return response()->json($this->api_response($this->response), $this->response_code);
     }
 
-    public function restore($id = null)
+    public function restore(PageRequest $request, $id = null)
     {
         $user = auth($this->guard)->user();
-        $article = Article::withTrashed()
+        $article = Article::onlyTrashed()
             ->where('user_id', $user->id)
             ->find($id);
 

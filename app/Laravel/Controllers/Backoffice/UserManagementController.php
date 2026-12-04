@@ -17,14 +17,14 @@ class UserManagementController extends Controller
         $this->data['title_page'] = 'User Management';
     }
 
-    public function index()
+    public function index(PageRequest $request)
     {
         $this->data['records'] = User::paginate(10);
 
         return view('backoffice.user-management.index', $this->data);
     }
 
-    public function create()
+    public function create(PageRequest $request)
     {
         return view('backoffice.user-management.create', $this->data);
     }

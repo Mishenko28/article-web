@@ -15,13 +15,13 @@ class ProfileController extends Controller
         $this->data['title_page'] = "Profile";
     }
 
-    public function index()
+    public function index(PageRequest $request)
     {
         $this->data['user'] = auth('admin')->user();
         return view('backoffice.profile.index', $this->data);
     }
 
-    public function edit()
+    public function edit(PageRequest $request)
     {
         $this->data['user'] = auth('admin')->user();
         return view('backoffice.profile.edit', $this->data);

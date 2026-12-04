@@ -62,7 +62,7 @@ class AuthenticationController extends Controller
         return response()->json($this->api_response($this->response), $this->response_code);
     }
 
-    public function logout()
+    public function logout(PageRequest $request)
     {
         $admin = auth($this->guard)->user();
         if ($admin) {

@@ -4,6 +4,7 @@ namespace App\Laravel\Controllers\Portal;
 
 use App\Laravel\Models\User;
 use App\Laravel\Requests\Portal\ProfileUpdateRequest;
+use App\Laravel\Requests\PageRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
@@ -14,13 +15,13 @@ class ProfileController extends Controller
         $this->data['title_page'] = "Profile";
     }
 
-    public function index()
+    public function index(PageRequest $request)
     {
         $this->data['user'] = auth('web')->user();
         return view('portal.profile.index', $this->data);
     }
 
-    public function edit()
+    public function edit(PageRequest $request)
     {
         $this->data['user'] = auth('web')->user();
         return view('portal.profile.edit', $this->data);

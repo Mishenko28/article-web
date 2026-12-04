@@ -7,6 +7,7 @@ namespace App\Laravel\Controllers\Api;
  */
 
 use App\Laravel\Models\CMS;
+use App\Laravel\Requests\PageRequest;
 use App\Laravel\Traits\ResponseGenerator;
 
 use App\Laravel\Transformers\{CMSTransformer, TransformerManager};
@@ -33,7 +34,7 @@ class CMSController extends Controller
         $this->response_code = 400;
     }
 
-    public function index()
+    public function index(PageRequest $request)
     {
         $cms = CMS::all();
 

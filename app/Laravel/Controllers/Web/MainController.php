@@ -14,7 +14,7 @@ class MainController extends Controller
 {
     public function __construct() {}
 
-    public function index()
+    public function index(PageRequest $request)
     {
         $this->data['title_page'] = 'Home';
 
@@ -54,7 +54,7 @@ class MainController extends Controller
         return view('web.home', $this->data);
     }
 
-    public function about()
+    public function about(PageRequest $request)
     {
         $this->data['title_page'] = 'About';
 
@@ -63,7 +63,7 @@ class MainController extends Controller
         return view('web.about', $this->data);
     }
 
-    public function contact()
+    public function contact(PageRequest $request)
     {
         $this->data['title_page'] = 'Contact';
 
@@ -97,7 +97,7 @@ class MainController extends Controller
         return redirect()->back();
     }
 
-    public function articles()
+    public function articles(PageRequest $request)
     {
         $this->data['title_page'] = 'Articles';
 

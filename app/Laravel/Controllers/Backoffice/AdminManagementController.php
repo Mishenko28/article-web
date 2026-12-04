@@ -15,7 +15,7 @@ class AdminManagementController extends Controller
         $this->data['title_page'] = 'Admin Management';
     }
 
-    public function index()
+    public function index(PageRequest $request)
     {
         $this->data['records'] = Admin::paginate(10);
 

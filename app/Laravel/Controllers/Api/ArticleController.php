@@ -7,6 +7,7 @@ namespace App\Laravel\Controllers\Api;
  */
 
 use App\Laravel\Models\Article;
+use App\Laravel\Requests\PageRequest;
 use App\Laravel\Traits\ResponseGenerator;
 
 use App\Laravel\Transformers\{ArticleTransformer, TransformerManager};
@@ -33,7 +34,7 @@ class ArticleController extends Controller
         $this->response_code = 400;
     }
 
-    public function index()
+    public function index(PageRequest $request)
     {
         $cms = Article::all();
 

@@ -3,19 +3,20 @@
 namespace App\Laravel\Controllers\Backoffice;
 
 use App\Laravel\Requests\Backoffice\LoginRequest;
+use App\Laravel\Requests\PageRequest;
 
 class AuthenticationController extends Controller
 {
     public function __construct() {}
 
-    public function login()
+    public function login(PageRequest $request)
     {
         $this->data['title_page'] = 'Login';
 
         return view('backoffice.auth.login', $this->data);
     }
 
-    public function logout()
+    public function logout(PageRequest $request)
     {
         auth('admin')->logout();
         session()->flash('notification-status', "success");

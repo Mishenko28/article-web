@@ -127,7 +127,7 @@ class ArticleManagementController extends Controller
         return redirect()->back();
     }
 
-    public function clear_featured()
+    public function clear_featured(PageRequest $request)
     {
         Article::where('is_featured', true)->update(['is_featured' => false]);
 

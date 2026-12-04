@@ -70,7 +70,7 @@ class AdminManagementController extends Controller
         return response()->json($this->api_response($this->response), $this->response_code);
     }
 
-    public function show($id = null)
+    public function show(PageRequest $request, $id = null)
     {
         $admin = Admin::find($id);
 
@@ -175,7 +175,7 @@ class AdminManagementController extends Controller
         return response()->json($this->api_response($this->response), $this->response_code);
     }
 
-    public function destroy($id = null)
+    public function destroy(PageRequest $request, $id = null)
     {
         $admin = Admin::find($id);
 
@@ -214,9 +214,9 @@ class AdminManagementController extends Controller
         return response()->json($this->api_response($this->response), $this->response_code);
     }
 
-    public function restore($id = null)
+    public function restore(PageRequest $request, $id = null)
     {
-        $admin = Admin::withTrashed()->find($id);
+        $admin = Admin::onlyTrashed()->find($id);
 
         if (!$admin) {
             $this->response['status'] = FALSE;

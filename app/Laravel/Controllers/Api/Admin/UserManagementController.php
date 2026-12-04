@@ -70,7 +70,7 @@ class UserManagementController extends Controller
         return response()->json($this->api_response($this->response), $this->response_code);
     }
 
-    public function show($id = null)
+    public function show(PageRequest $request, $id = null)
     {
         $user = User::find($id);
 
@@ -183,7 +183,7 @@ class UserManagementController extends Controller
         return response()->json($this->api_response($this->response), $this->response_code);
     }
 
-    public function destroy($id = null)
+    public function destroy(PageRequest $request, $id = null)
     {
         $user = User::find($id);
 
@@ -222,9 +222,9 @@ class UserManagementController extends Controller
         return response()->json($this->api_response($this->response), $this->response_code);
     }
 
-    public function restore($id = null)
+    public function restore(PageRequest $request, $id = null)
     {
-        $user = User::withTrashed()->find($id);
+        $user = User::onlyTrashed()->find($id);
 
         if (!$user) {
             $this->response['status'] = FALSE;
