@@ -123,7 +123,7 @@
                     icon: 'question',
                     showCancelButton: true,
                     confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
+                    cancelButtonColor: '#dc3545',
                     confirmButtonText: 'Yes'
                 }).then((result) => {
                     if (result.isConfirmed) {

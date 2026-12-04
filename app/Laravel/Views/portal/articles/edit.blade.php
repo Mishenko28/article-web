@@ -107,7 +107,7 @@
                     </div>
                     <div>
                         <button type="submit" class="btn btn-primary">Update Article</button>
-                        <a href="{{ route('portal.articles.index') }}" class="btn btn-outline-secondary">Cancel</a>
+                        <a href="{{ route('portal.articles.index') }}" class="btn btn-danger">Cancel</a>
                     </div>
                 </form>
             </div>
@@ -153,7 +153,7 @@
                         icon: 'question',
                         showCancelButton: true,
                         confirmButtonColor: '#3085d6',
-                        cancelButtonColor: '#6c757d',
+                        cancelButtonColor: '#dc3545',
                         confirmButtonText: 'Yes, update it'
                     }).then(function(result) {
                         if (result.isConfirmed) {
