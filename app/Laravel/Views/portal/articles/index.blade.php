@@ -89,11 +89,6 @@
                                             <a href="{{ route('portal.articles.edit', $record->id) }}"
                                                 class="btn btn-sm btn-primary">Edit</a>
 
-                                            @if ($record->is_active)
-                                                <a href="{{ route('web.article', $record) }}"
-                                                    class="btn btn-sm btn-info">View</a>
-                                            @endif
-
                                             <form method="POST" class="confirm-form">
                                                 @csrf
                                                 @method('DELETE')
